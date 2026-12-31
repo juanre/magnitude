@@ -711,11 +711,10 @@ class Magnitude:
         """
         if unit:
             # First parse the unit to ensure it's valid
-            self.out_factor = self.sunit2mag(unit)
-            if self.out_factor.unit != self.unit:
-                raise IncompatibleUnitsError(
-                    self.out_factor.unit, self.unit, "setting output unit"
-                )
+            out_factor = self.sunit2mag(unit)
+            if out_factor.unit != self.unit:
+                raise IncompatibleUnitsError(out_factor.unit, self.unit, "setting output unit")
+            self.out_factor = out_factor
             # Store the unit string as provided (e.g., 'J', 'km/h')
             self.out_unit = unit
         else:
