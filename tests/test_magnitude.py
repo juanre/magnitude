@@ -20,6 +20,17 @@ def test_unit():
     assert b.toval() == 1.0
 
 
+def test_rejected_output_unit_preserves_previous_conversion():
+    distance = mg(1500, "m").ounit("km")
+    before = str(distance)
+
+    with pytest.raises(magnitude.IncompatibleUnitsError):
+        distance.ounit("s")
+
+    assert str(distance) == before
+    assert distance.toval() == 1.5
+
+
 def test_newmag():
     lb = Magnitude(0.45359237, kg=1)
     new_mag("lb", lb)
